@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const incomingHeaders = await headers();
-  const host =
-    incomingHeaders.get("x-forwarded-host") ?? incomingHeaders.get("host");
-  const protocol =
-    incomingHeaders.get("x-forwarded-proto") ??
-    (host?.includes("localhost") ? "http" : "https");
-  const metadataBase = host
-    ? new URL(`${protocol}://${host}`)
-    : new URL("https://neuroweave.openai.site");
+export function generateMetadata(): Metadata {
+  const metadataBase = new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://neuroweave-open-brain.yishanlicn.chatgpt.site/",
+  );
+  const socialImage = new URL("og.png", metadataBase).toString();
 
   return {
     metadataBase,
@@ -21,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "NeuroWeave｜让机器读懂大脑的共同语言",
       description: "一个模型，连接多种神经信号、实验范式与语言知识。",
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [{ url: socialImage, width: 1200, height: 630 }],
       locale: "zh_CN",
       type: "website",
     },
@@ -29,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "NeuroWeave｜开源脑科学基础模型",
       description: "一个模型，连接多种神经信号、实验范式与语言知识。",
-      images: ["/og.png"],
+      images: [socialImage],
     },
   };
 }

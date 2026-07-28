@@ -477,7 +477,10 @@ export default function Home() {
             加入来自神经科学、机器学习、医学与认知科学的开放社区。贡献数据连接器、评测任务或新的研究问题。
           </p>
           <div>
-            <a className="primary-btn light-btn" href="https://github.com/">
+            <a
+              className="primary-btn light-btn"
+              href="https://github.com/shinelicn/neuroweave-open-brain"
+            >
               前往 GitHub
               <span aria-hidden="true">↗</span>
             </a>
